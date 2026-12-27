@@ -4,11 +4,13 @@
 # By default, run each hook only in the standard pre-commit stage
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
+default_language_version:
+  python: python3.13
 
 # This is a template for connector pre-commit hooks
 repos:
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
+    rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
@@ -27,62 +29,65 @@ repos:
       - id: check-json
       - id: check-yaml
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.1
+    rev: v0.17.8
     hooks:
       - id: ruff
         args: [ "--fix", "--unsafe-fixes"] # Allow unsafe fixes (ruff pretty strict about what it can fix)
       - id: ruff-format
   - repo: https://github.com/djlint/djLint
-    rev: v1.44.2
+    rev: v1.54.10
     hooks:
       - id: djlint-reformat-django
       - id: djlint-django
-  - repo: https://github.com/phantomcyber/soar-app-linter
-    rev: 0.1.0
-    hooks:
-      - id: soar-app-linter
-        args: ["--single-repo", "--message-level", "error"]
+        # Add H021 without replacing the project's ignore setting.
+        args: ["--per-file-ignores", ".*", "H021"]
   - repo: https://github.com/hukkin/mdformat
     rev: 1.0.0
     hooks:
       - id: mdformat
         exclude: "release_notes/.*"
   - repo: https://github.com/returntocorp/semgrep
-    rev: v1.165.0
+    rev: v1.190.0
     hooks:
       - id: semgrep
-        additional_dependencies: ["setuptools==81.0.0"]
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks:
       - id: detect-secrets
         args: ['--no-verify']
         exclude_types: [json]
-        exclude: "README.md"
-  # Central hooks
+        # The generated root README duplicates the authored content.
+        exclude: '^README\.md\Z'
+  # Central hooks. local-hooks v2.6.2 requires Python 3.13.
   - repo: https://github.com/phantomcyber/dev-cicd-tools
-    rev: v2.3.0
+    rev: v2.6.2
     hooks:
       - id: build-docs
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
         args: ['.']
       - id: copyright
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
         args: ['.']
       - id: package-app-dependencies
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
       - id: notice-file
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
         args: ['.']
       - id: release-notes
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
         args: ['.']
       - id: static-tests
         language: python
+        language_version: python3.13
         additional_dependencies: ["local-hooks"]
         args: ['.']

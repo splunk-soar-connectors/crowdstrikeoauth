@@ -32,7 +32,6 @@ from ._sandbox_common import (
     validate_environment,
 )
 
-
 DETONATE_SORT_LIST = [
     "verdict.asc",
     "verdict.desc",

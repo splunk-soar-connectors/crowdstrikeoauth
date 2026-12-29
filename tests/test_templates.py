@@ -19,7 +19,6 @@ from pathlib import Path
 
 from jinja2 import ChoiceLoader, DictLoader, Environment, FileSystemLoader
 
-
 INLINE_EXPRESSION = re.compile(r"\{\{\s*(.*?)\s*\}\}")
 ONCLICK_ATTRIBUTE = re.compile(r'onclick="([^"]*)"')
 

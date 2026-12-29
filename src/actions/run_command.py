@@ -18,7 +18,6 @@ from soar_sdk.params import Param, Params
 from ..app import Asset, app, get_client
 from ..consts import CROWDSTRIKE_RUN_COMMAND_ENDPOINT
 
-
 RUN_COMMAND_VALUE_LIST = [
     "cat",
     "cd",

@@ -26,7 +26,6 @@ from ..consts import (
 )
 from ..helper import CrowdStrikeClient, validate_integer
 
-
 logger = getLogger()
 
 

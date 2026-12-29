@@ -23,7 +23,6 @@ from ..consts import (
 )
 from ..helper import validate_integer
 
-
 GROUP_SORT_VALUES = [
     "--",
     "created_by.asc",

@@ -21,7 +21,6 @@ from soar_sdk.params import Param, Params
 from ..app import Asset, app, get_client
 from ..consts import CROWDSTRIKE_INVALID_QUERY_ENDPOINT_MESSAGE_ERROR
 
-
 _QUERY_ENDPOINT_SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
 
 

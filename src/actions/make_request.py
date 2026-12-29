@@ -23,7 +23,6 @@ from ..app import Asset, app
 from ..consts import CROWDSTRIKE_DEFAULT_TIMEOUT
 from ..helper import CrowdStrikeClient
 
-
 logger = getLogger()
 
 

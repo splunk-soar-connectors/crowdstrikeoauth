@@ -48,7 +48,6 @@ from .consts import (
     CROWDSTRIKEOAUTH_EMPTY_RESPONSE_ERROR,
 )
 
-
 logger = getLogger()
 
 # Substrings that indicate the access token is no longer valid and must be refreshed.

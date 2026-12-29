@@ -13,12 +13,11 @@
 import hashlib
 import json
 import time
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
 from bs4 import UnicodeDammit
 
 from .consts import CROWDSTRIKE_EVENT_TYPES
-
 
 try:
     from phantom import utils as ph_utils

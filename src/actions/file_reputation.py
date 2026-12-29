@@ -28,7 +28,6 @@ from ._sandbox_common import (
     report_summary,
 )
 
-
 REPUTATION_SORT_LIST = [
     "verdict.asc",
     "verdict.desc",

@@ -11,6 +11,8 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
+from datetime import UTC, datetime, timedelta
+
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import PermissiveActionOutput
 from soar_sdk.params import Param, Params
@@ -23,7 +25,6 @@ from ..consts import (
     CROWDSTRIKE_TIME_FORMAT,
 )
 from ..helper import get_ioc_type, validate_integer
-from datetime import UTC, datetime, timedelta
 
 
 class UpdateIocsParams(Params):

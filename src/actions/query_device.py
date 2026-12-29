@@ -22,7 +22,6 @@ from ..consts import (
 )
 from ..helper import validate_integer
 
-
 QUERY_DEVICE_MAX_LIMIT = 5000
 
 

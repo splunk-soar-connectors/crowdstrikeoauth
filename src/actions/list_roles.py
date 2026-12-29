@@ -42,22 +42,16 @@ class ListRolesOutput(ActionOutput):
     read_only=True,
     render_as="table",
 )
-def list_roles(
-    params: ListRolesParams, soar: SOARClient, asset: Asset
-) -> list[ListRolesOutput]:
+def list_roles(params: ListRolesParams, soar: SOARClient, asset: Asset) -> list[ListRolesOutput]:
     client = get_client(asset)
 
     response = client.make_rest_call(CROWDSTRIKE_LIST_USER_ROLES_ENDPOINT)
     role_ids = response.get("resources", [])
 
-    detail_response = client.make_rest_call(
-        CROWDSTRIKE_GET_ROLE_ENDPOINT, params={"ids": role_ids}
-    )
+    detail_response = client.make_rest_call(CROWDSTRIKE_GET_ROLE_ENDPOINT, params={"ids": role_ids})
 
     resources = detail_response.get("resources", [])
-    output = ListRolesOutput(
-        resources=[ListRolesResource(**role) for role in resources]
-    )
+    output = ListRolesOutput(resources=[ListRolesResource(**role) for role in resources])
 
     soar.set_message("Roles listed successfully")
     return [output]

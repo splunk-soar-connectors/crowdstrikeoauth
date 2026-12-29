@@ -60,11 +60,7 @@ class ListProcessesSummary(ActionOutput):
 
 
 def _build_process_summary(client, process_count: int) -> ListProcessesSummary:
-    total = (
-        client._last_hunt_total
-        if getattr(client, "_last_hunt_total_known", False)
-        else None
-    )
+    total = client._last_hunt_total if getattr(client, "_last_hunt_total_known", False) else None
     truncated = bool(getattr(client, "_last_hunt_truncated", False)) or (
         total is not None and process_count < total
     )
@@ -135,9 +131,7 @@ def list_processes(
 
     if not response:
         soar.set_summary(_build_process_summary(client, 0))
-        soar.set_message(
-            "No resources found from the response for the list processes action"
-        )
+        soar.set_message("No resources found from the response for the list processes action")
         return []
 
     summary = _build_process_summary(client, len(response))

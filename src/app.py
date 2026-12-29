@@ -68,9 +68,7 @@ class Asset(BaseAsset):
         description="Comma-separated list of subtenant CIDs. Example: 123,456,789",
         category=FieldCategory.CONNECTIVITY,
     )
-    app_id: str | None = AssetField(
-        description="App ID", category=FieldCategory.CONNECTIVITY
-    )
+    app_id: str | None = AssetField(description="App ID", category=FieldCategory.CONNECTIVITY)
     max_events: int | None = AssetField(
         description="Maximum events to get for scheduled and interval polling",
         default=10000,
@@ -128,9 +126,7 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
 
 
 @app.on_poll()
-def on_poll(
-    params: OnPollParams, soar: SOARClient, asset: Asset
-) -> Iterator[Container | Artifact]:
+def on_poll(params: OnPollParams, soar: SOARClient, asset: Asset) -> Iterator[Container | Artifact]:
     client = get_client(asset)
     is_poll_now = params.is_manual_poll()
 
@@ -145,9 +141,7 @@ def on_poll(
             "max_events_poll_now",
         )
     else:
-        max_events = validate_integer(
-            asset.max_events or DEFAULT_EVENTS_COUNT, "max_events"
-        )
+        max_events = validate_integer(asset.max_events or DEFAULT_EVENTS_COUNT, "max_events")
 
     tenants = [None, *get_subtenants(asset)]
 
@@ -177,9 +171,7 @@ def _poll_detection_events(
         lower_id = 0
 
     logger.progress(
-        CROWDSTRIKE_GETTING_EVENTS_MESSAGE.format(
-            lower_id=lower_id, max_events=max_events
-        )
+        CROWDSTRIKE_GETTING_EVENTS_MESSAGE.format(lower_id=lower_id, max_events=max_events)
     )
 
     tenant = subtenant or "main"
@@ -194,9 +186,7 @@ def _poll_detection_events(
         )
         stage = "stream opening"
         logger.info(f"Poll stage={stage}, tenant={tenant}")
-        response = client.stream_datafeed(
-            feed["data_feed_url"], feed["token"], lower_id
-        )
+        response = client.stream_datafeed(feed["data_feed_url"], feed["token"], lower_id)
         try:
             if response.status_code != 200:
                 raise RuntimeError(
@@ -232,9 +222,7 @@ def _poll_detection_events(
                     total_blank_lines_count += 1
                     if max_crlf and counter > max_crlf:
                         stop_reason = "blank-line limit"
-                        logger.debug(
-                            CROWDSTRIKE_REACHED_CR_LF_COUNT_MESSAGE.format(counter)
-                        )
+                        logger.debug(CROWDSTRIKE_REACHED_CR_LF_COUNT_MESSAGE.format(counter))
                         break
                     logger.debug(CROWDSTRIKE_RECEIVED_CR_LF_MESSAGE.format(counter))
                     continue
@@ -246,9 +234,7 @@ def _poll_detection_events(
                     or not isinstance(event.get("metadata"), dict)
                 ):
                     skipped_records += 1
-                    logger.warning(
-                        f"Skipping malformed CrowdStrike stream record; tenant={tenant}"
-                    )
+                    logger.warning(f"Skipping malformed CrowdStrike stream record; tenant={tenant}")
                     continue
                 metadata = event["metadata"]
                 event_type = metadata.get("eventType")
@@ -276,9 +262,7 @@ def _poll_detection_events(
                     )
                 ):
                     skipped_records += 1
-                    logger.warning(
-                        f"Skipping malformed CrowdStrike detection; tenant={tenant}"
-                    )
+                    logger.warning(f"Skipping malformed CrowdStrike detection; tenant={tenant}")
                     continue
                 events.append(event)
                 counter = 0
@@ -286,9 +270,7 @@ def _poll_detection_events(
                     stop_reason = "event limit"
                     break
                 logger.progress(CROWDSTRIKE_PULLED_EVENTS_MESSAGE.format(len(events)))
-            logger.debug(
-                CROWDSTRIKE_BLANK_LINES_COUNT_MESSAGE.format(total_blank_lines_count)
-            )
+            logger.debug(CROWDSTRIKE_BLANK_LINES_COUNT_MESSAGE.format(total_blank_lines_count))
         finally:
             response.close()
 
@@ -335,9 +317,7 @@ def _yield_results(results: list) -> Iterator[Container | Artifact]:
         container = result.get("container")
         artifacts = result.get("artifacts")
         if not container or not artifacts:
-            raise ValueError(
-                "CrowdStrike parser produced an incomplete ingestion result"
-            )
+            raise ValueError("CrowdStrike parser produced an incomplete ingestion result")
         yield Container(**container)
         for artifact in artifacts:
             yield Artifact(**artifact)

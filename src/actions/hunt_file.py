@@ -65,11 +65,7 @@ def hunt_file_view(outputs: list[HuntFileOutput]) -> dict:
         for item in data[1:]:
             item.pop("ioc", None)
             item.pop("ioc_type", None)
-    return {
-        "results": [
-            {"data": data, "param": param, "summary": {"device_count": len(data)}}
-        ]
-    }
+    return {"results": [{"data": data, "param": param, "summary": {"device_count": len(data)}}]}
 
 
 @app.action(
@@ -79,9 +75,7 @@ def hunt_file_view(outputs: list[HuntFileOutput]) -> dict:
     view_handler=hunt_file_view,
     summary_type=HuntFileSummary,
 )
-def hunt_file(
-    params: HuntFileParams, soar: SOARClient, asset: Asset
-) -> list[HuntFileOutput]:
+def hunt_file(params: HuntFileParams, soar: SOARClient, asset: Asset) -> list[HuntFileOutput]:
     client = get_client(asset)
 
     ioc_type = get_ioc_type(params.hash)

@@ -61,9 +61,7 @@ def test_update_ioa_rule_preserves_or_sets_enabled_state(
         "resources": [
             {
                 "id": "group",
-                "rules": [
-                    {"instance_id": "rule", "magic_cookie": 2, "instance_version": 4}
-                ],
+                "rules": [{"instance_id": "rule", "magic_cookie": 2, "instance_version": 4}],
             }
         ]
     }
@@ -104,16 +102,8 @@ def test_update_ioa_rule_preserves_or_sets_enabled_state(
     "current_rules",
     [
         {"resources": []},
-        {
-            "resources": [
-                {"instance_id": "other", "rulegroup_id": "group", "enabled": True}
-            ]
-        },
-        {
-            "resources": [
-                {"instance_id": "rule", "rulegroup_id": "other", "enabled": True}
-            ]
-        },
+        {"resources": [{"instance_id": "other", "rulegroup_id": "group", "enabled": True}]},
+        {"resources": [{"instance_id": "rule", "rulegroup_id": "other", "enabled": True}]},
         {"resources": [{"instance_id": "rule", "rulegroup_id": "group"}]},
     ],
 )

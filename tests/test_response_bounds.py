@@ -53,9 +53,9 @@ def test_rest_call_accepts_body_within_limit(monkeypatch) -> None:
     client = object.__new__(CrowdStrikeClient)
     client._stream_file_data = False
 
-    assert client._make_rest_call(
-        "https://example.test/results", max_response_bytes=len(body)
-    ) == {"resources": ["ok"]}
+    assert client._make_rest_call("https://example.test/results", max_response_bytes=len(body)) == {
+        "resources": ["ok"]
+    }
 
 
 def test_paginator_limits_accumulated_bytes(monkeypatch) -> None:

@@ -120,9 +120,7 @@ def create_ioa_rule_group(
             method="patch",
         )
 
-    policy_ids_list = [
-        x.strip() for x in (params.policy_id or "").split(",") if x.strip()
-    ]
+    policy_ids_list = [x.strip() for x in (params.policy_id or "").split(",") if x.strip()]
     for policy_id in policy_ids_list:
         assign_params = {
             "action_parameters": [{"name": "rule_group_id", "value": rulegroup_id}],

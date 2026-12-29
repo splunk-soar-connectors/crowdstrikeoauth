@@ -61,11 +61,7 @@ def hunt_ip_view(outputs: list[HuntIpOutput]) -> dict:
         for item in data[1:]:
             item.pop("ioc", None)
             item.pop("ioc_type", None)
-    return {
-        "results": [
-            {"data": data, "param": param, "summary": {"device_count": len(data)}}
-        ]
-    }
+    return {"results": [{"data": data, "param": param, "summary": {"device_count": len(data)}}]}
 
 
 @app.action(

@@ -40,9 +40,7 @@ class ListSessionsParams(Params):
 
 
 class ListSessionsOutput(PermissiveActionOutput):
-    id: str | None = OutputField(
-        column_name="Session ID", cef_types=["crowdstrike rtr session id"]
-    )
+    id: str | None = OutputField(column_name="Session ID", cef_types=["crowdstrike rtr session id"])
     hostname: str | None = OutputField(column_name="Hostname")
     created_at: str | None = OutputField(column_name="Created At")
     device_id: str | None = OutputField(

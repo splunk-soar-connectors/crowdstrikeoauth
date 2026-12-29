@@ -99,9 +99,7 @@ class ListCustomIndicatorsEntry(PermissiveActionOutput):
     modified_by: str | None = None
     modified_on: str | None = None
     modified_timestamp: str | None = OutputField(cef_types=["date"])
-    platforms: list[str] | None = OutputField(
-        cef_types=["crowdstrike indicator platforms"]
-    )
+    platforms: list[str] | None = OutputField(cef_types=["crowdstrike indicator platforms"])
     severity: str | None = OutputField(cef_types=["severity"])
     source: str | None = None
     tags: list[str] | None = None
@@ -150,9 +148,7 @@ def _create_query(params: ListCustomIndicatorsParams) -> str:
     if params.action:
         ioc_action = params.action.lower()
         filter_query = (
-            f"{filter_query}+action:'{ioc_action}'"
-            if filter_query
-            else f"action:'{ioc_action}'"
+            f"{filter_query}+action:'{ioc_action}'" if filter_query else f"action:'{ioc_action}'"
         )
     if params.from_expiration:
         clause = f"expiration:>='{params.from_expiration}'"
@@ -207,9 +203,7 @@ def list_custom_indicators(
         "prevent",
         "detect",
     ]:
-        raise ValueError(
-            CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format(CROWDSTRIKE_IOCS_ACTION)
-        )
+        raise ValueError(CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format(CROWDSTRIKE_IOCS_ACTION))
 
     if params.indicator_type and params.indicator_type.lower() not in [
         "all",
@@ -220,9 +214,7 @@ def list_custom_indicators(
         "sha256",
         "domain",
     ]:
-        raise ValueError(
-            CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format(CROWDSTRIKE_SEARCH_IOCS_TYPE)
-        )
+        raise ValueError(CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format(CROWDSTRIKE_SEARCH_IOCS_TYPE))
 
     api_data: dict = {"limit": 2000}
     filter_query = _create_query(params)

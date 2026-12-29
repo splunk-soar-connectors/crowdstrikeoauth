@@ -65,13 +65,9 @@ def list_ioa_rule_groups(
     if params.fql_query:
         query_params["filter"] = params.fql_query.replace(" ", "")
 
-    resources = client.paginator(
-        CROWDSTRIKE_IOA_QUERY_RULE_GROUPS_ENDPOINT, query_params
-    )
+    resources = client.paginator(CROWDSTRIKE_IOA_QUERY_RULE_GROUPS_ENDPOINT, query_params)
 
-    output = ListIoaRuleGroupsOutput(
-        resources=[ListIoaRuleGroupsResource(**r) for r in resources]
-    )
+    output = ListIoaRuleGroupsOutput(resources=[ListIoaRuleGroupsResource(**r) for r in resources])
 
     soar.set_summary(ListIoaRuleGroupsSummary(result_count=len(resources)))
     soar.set_message(f"Result count: {len(resources)}")

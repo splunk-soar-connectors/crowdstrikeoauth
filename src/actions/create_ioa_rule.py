@@ -33,13 +33,9 @@ class CreateIoaRuleParams(Params):
     severity: str = Param(description="Severity of the rule", required=True)
     rule_type_id: int = Param(description="Rule type ID", required=True)
     disposition_id: int = Param(description="Disposition ID", required=True)
-    field_values: str = Param(
-        description="JSON list of field values for the rule", required=True
-    )
+    field_values: str = Param(description="JSON list of field values for the rule", required=True)
     comment: str = Param(description="Comment for the rule", required=False)
-    enabled: bool = Param(
-        description="Whether the rule is enabled", required=False, default=False
-    )
+    enabled: bool = Param(description="Whether the rule is enabled", required=False, default=False)
 
 
 class CreateIoaRuleFieldValueOption(PermissiveActionOutput):
@@ -135,9 +131,7 @@ def create_ioa_rule(
     rule_id = resp_json["resources"][0].get("instance_id")
     rule_version = resp_json["resources"][0].get("instance_version")
     if not (rulegroup_id and rulegroup_version and rule_id and rule_version):
-        raise ValueError(
-            "CrowdStrike failed to return a Rule Group ID/Version and Rule ID/Version"
-        )
+        raise ValueError("CrowdStrike failed to return a Rule Group ID/Version and Rule ID/Version")
 
     if params.enabled:
         update_params = {

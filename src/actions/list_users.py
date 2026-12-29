@@ -29,15 +29,11 @@ class ListUsersParams(Params):
 class ListUsersResource(PermissiveActionOutput):
     first_name: str | None = OutputField(column_name="First Name")
     last_name: str | None = OutputField(column_name="Last Name")
-    uid: str | None = OutputField(
-        cef_types=["crowdstrike user id"], column_name="User ID"
-    )
+    uid: str | None = OutputField(cef_types=["crowdstrike user id"], column_name="User ID")
     uuid: str | None = OutputField(
         cef_types=["crowdstrike unique user id"], column_name="Unique User ID"
     )
-    cid: str | None = OutputField(
-        cef_types=["crowdstrike customer id"], column_name="Customer ID"
-    )
+    cid: str | None = OutputField(cef_types=["crowdstrike customer id"], column_name="Customer ID")
 
 
 class ListUsersOutput(ActionOutput):
@@ -60,9 +56,7 @@ def list_users_view(outputs: list[ListUsersOutput]) -> dict:
     view_handler=list_users_view,
     summary_type=ListUsersSummary,
 )
-def list_users(
-    params: ListUsersParams, soar: SOARClient, asset: Asset
-) -> list[ListUsersOutput]:
+def list_users(params: ListUsersParams, soar: SOARClient, asset: Asset) -> list[ListUsersOutput]:
     client = get_client(asset)
 
     ids = client.paginator(CROWDSTRIKE_LIST_USERS_UIDS_ENDPOINT)
@@ -77,9 +71,7 @@ def list_users(
     )
     resources = response.get("resources", [])
 
-    output = ListUsersOutput(
-        resources=[ListUsersResource(**user) for user in resources]
-    )
+    output = ListUsersOutput(resources=[ListUsersResource(**user) for user in resources])
 
     soar.set_summary(ListUsersSummary(total_users=len(resources)))
     soar.set_message("Users listed successfully")

@@ -37,13 +37,7 @@ def _validate_query_endpoint(endpoint: str) -> str:
             for segment in (segments[1], segments[3], segments[4])
         )
     )
-    if (
-        parsed.scheme
-        or parsed.netloc
-        or parsed.query
-        or parsed.fragment
-        or not valid_segments
-    ):
+    if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment or not valid_segments:
         raise ValueError(CROWDSTRIKE_INVALID_QUERY_ENDPOINT_MESSAGE_ERROR)
     return endpoint
 
@@ -95,9 +89,7 @@ class RunQuerySummary(ActionOutput):
     render_as="table",
     summary_type=RunQuerySummary,
 )
-def run_query(
-    params: RunQueryParams, soar: SOARClient, asset: Asset
-) -> list[RunQueryOutput]:
+def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> list[RunQueryOutput]:
     client = get_client(asset)
 
     endpoint = params.endpoint

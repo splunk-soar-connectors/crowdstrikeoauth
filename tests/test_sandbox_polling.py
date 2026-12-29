@@ -66,8 +66,7 @@ def test_empty_responses_emit_progress_until_timeout(mocker, progress, response)
     assert sandbox.poll_for_detonation(client, "submission", 3) == ([], "timeout")
 
     assert progress.call_args_list == [
-        call(f"Waiting for Falcon Sandbox report, poll {poll}/3...")
-        for poll in range(1, 4)
+        call(f"Waiting for Falcon Sandbox report, poll {poll}/3...") for poll in range(1, 4)
     ]
     assert client.make_rest_call.call_count == 3
     assert sleep.call_args_list == [call(60)] * 3
@@ -106,8 +105,7 @@ def test_detonation_actions_poll_with_progress(mocker, progress, kind, completes
     client = Mock(_required_detonation=True)
     client.paginator.return_value = []
     client.make_rest_call.side_effect = (
-        [{"resources": [{"state": "running"}]}] * 6
-        + [{"resources": [{"state": "success"}]}]
+        [{"resources": [{"state": "running"}]}] * 6 + [{"resources": [{"state": "success"}]}]
         if completes
         else [{}] * 3
     )
@@ -126,17 +124,13 @@ def test_detonation_actions_poll_with_progress(mocker, progress, kind, completes
         fetch.assert_called_once_with(client, ["submission"], False, None)
         soar.set_summary.assert_called_once_with(sandbox.report_summary(reports))
     else:
-        with pytest.raises(
-            ActionFailure, match="Timed out while waiting for the result"
-        ):
+        with pytest.raises(ActionFailure, match="Timed out while waiting for the result"):
             action.__wrapped__(params, soar, asset)
         fetch.assert_not_called()
         soar.set_summary.assert_not_called()
 
     assert progress.call_args_list == [
-        call(
-            f"Waiting for Falcon Sandbox report, poll {poll}/{asset.detonate_timeout}..."
-        )
+        call(f"Waiting for Falcon Sandbox report, poll {poll}/{asset.detonate_timeout}...")
         for poll in range(1, (8 if completes else 4))
     ]
     assert sleep.call_args_list == [call(60)] * (6 if completes else 3)

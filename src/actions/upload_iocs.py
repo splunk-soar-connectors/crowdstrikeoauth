@@ -68,9 +68,7 @@ class UploadIocsParams(Params):
         required=False,
         cef_types=["crowdstrike host group id"],
     )
-    filename: str = Param(
-        description="The filename metadata of the IOC", required=False
-    )
+    filename: str = Param(description="The filename metadata of the IOC", required=False)
 
 
 class UploadIocsMetadata(PermissiveActionOutput):
@@ -97,9 +95,7 @@ class UploadIocsOutput(PermissiveActionOutput):
     modified_by: str | None = None
     modified_on: str | None = None
     modified_timestamp: str | None = OutputField(cef_types=["date"])
-    platforms: list[str] | None = OutputField(
-        cef_types=["crowdstrike indicator platforms"]
-    )
+    platforms: list[str] | None = OutputField(cef_types=["crowdstrike indicator platforms"])
     severity: str | None = OutputField(cef_types=["severity"])
     source: str | None = None
     tags: list[str] | None = None
@@ -125,9 +121,7 @@ def _get_time_string(days: int) -> str:
     read_only=False,
     view_handler=upload_iocs_view,
 )
-def upload_iocs(
-    params: UploadIocsParams, soar: SOARClient, asset: Asset
-) -> list[UploadIocsOutput]:
+def upload_iocs(params: UploadIocsParams, soar: SOARClient, asset: Asset) -> list[UploadIocsOutput]:
     client = get_client(asset)
 
     ioc_type = get_ioc_type(params.ioc)
@@ -158,9 +152,7 @@ def upload_iocs(
         indicator["tags"] = [x.strip() for x in params.tags.split(",") if x.strip()]
 
     if params.host_groups:
-        indicator["host_groups"] = [
-            x.strip() for x in params.host_groups.split(",") if x.strip()
-        ]
+        indicator["host_groups"] = [x.strip() for x in params.host_groups.split(",") if x.strip()]
     else:
         indicator["applied_globally"] = True
 
@@ -173,9 +165,7 @@ def upload_iocs(
         method="post",
     )
 
-    outputs = [
-        UploadIocsOutput(**resource) for resource in resp_json.get("resources", [])
-    ]
+    outputs = [UploadIocsOutput(**resource) for resource in resp_json.get("resources", [])]
 
     soar.set_message(CROWDSTRIKE_SUCC_POST_ALERT)
     return outputs

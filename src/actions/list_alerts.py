@@ -62,9 +62,7 @@ class ListAlertsSummary(ActionOutput):
     render_as="table",
     summary_type=ListAlertsSummary,
 )
-def list_alerts(
-    params: ListAlertsParams, soar: SOARClient, asset: Asset
-) -> list[ListAlertsOutput]:
+def list_alerts(params: ListAlertsParams, soar: SOARClient, asset: Asset) -> list[ListAlertsOutput]:
     client = get_client(asset)
 
     limit = validate_integer(params.limit, "limit")

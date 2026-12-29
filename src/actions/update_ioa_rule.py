@@ -30,9 +30,7 @@ class UpdateIoaRuleParams(Params):
         primary=True,
         cef_types=["crowdstrike ioa rule group id"],
     )
-    rule_group_version: int = Param(
-        description="Version of the rule group", required=True
-    )
+    rule_group_version: int = Param(description="Version of the rule group", required=True)
     rule_id: str = Param(
         description="ID of the rule to update",
         required=True,
@@ -43,9 +41,7 @@ class UpdateIoaRuleParams(Params):
     description: str = Param(description="Description of the rule", required=True)
     severity: str = Param(description="Severity of the rule", required=True)
     disposition_id: int = Param(description="Disposition ID", required=True)
-    field_values: str = Param(
-        description="JSON list of field values for the rule", required=True
-    )
+    field_values: str = Param(description="JSON list of field values for the rule", required=True)
     comment: str = Param(description="Comment for the rule", required=False)
     enabled: str = Param(
         description="Choose whether to preserve, enable, or disable the rule",
@@ -188,9 +184,7 @@ def update_ioa_rule(
             None,
         )
         if rule is None or not isinstance(rule.get("enabled"), bool):
-            raise ValueError(
-                "CrowdStrike did not return the current rule enabled state"
-            )
+            raise ValueError("CrowdStrike did not return the current rule enabled state")
         enabled = rule["enabled"]
     else:
         enabled = params.enabled == "enable"

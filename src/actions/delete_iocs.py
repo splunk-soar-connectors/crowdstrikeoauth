@@ -61,9 +61,7 @@ def delete_iocs_view(outputs: list[DeleteIocsOutput]) -> dict:
     read_only=False,
     view_handler=delete_iocs_view,
 )
-def delete_iocs(
-    params: DeleteIocsParams, soar: SOARClient, asset: Asset
-) -> list[DeleteIocsOutput]:
+def delete_iocs(params: DeleteIocsParams, soar: SOARClient, asset: Asset) -> list[DeleteIocsOutput]:
     client = get_client(asset)
 
     ioc = params.ioc

@@ -227,9 +227,7 @@ def _convert_to_cef_dict(output_dict, input_dict):
             continue
         key_name = f"{curr_item}Iso"
         output_dict[key_name] = (
-            datetime.fromtimestamp(time_epoch, tz=UTC)
-            .isoformat()
-            .replace("+00:00", "Z")
+            datetime.fromtimestamp(time_epoch, tz=UTC).isoformat().replace("+00:00", "Z")
         )
 
     return output_dict
@@ -348,9 +346,7 @@ def _create_artifacts_from_event(event):
 
     if event_type == "DetectionSummaryEvent":
         artifact["name"] = event_details.get("DetectDescription", "Detection Artifact")
-        artifact["severity"] = _severity_map.get(
-            str(event_details.get("Severity", 3)), "medium"
-        )
+        artifact["severity"] = _severity_map.get(str(event_details.get("Severity", 3)), "medium")
     else:
         artifact["name"] = event_details.get("Description", "Detection Artifact")
         severity_name = event_details.get("SeverityName", "").lower()
@@ -383,17 +379,13 @@ def _create_artifacts_from_event(event):
 
 
 def _get_str_from_epoch(epoch_milli):
-    return datetime.fromtimestamp(int(epoch_milli) / 1000, tz=UTC).strftime(
-        "%Y-%m-%dT%H:%M:%SZ"
-    )
+    return datetime.fromtimestamp(int(epoch_milli) / 1000, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def parse_events(events, collate):
     results = []
 
-    detection_events = [
-        x for x in events if x["metadata"]["eventType"] in CROWDSTRIKE_EVENT_TYPES
-    ]
+    detection_events = [x for x in events if x["metadata"]["eventType"] in CROWDSTRIKE_EVENT_TYPES]
 
     if not detection_events:
         return results
@@ -407,9 +399,7 @@ def parse_events(events, collate):
 
         if event_type == "DetectionSummaryEvent":
             detection_name = event_details.get("DetectName", "Unknown Detection")
-            container_severity = _severity_map.get(
-                str(event_details.get("Severity", 3)), "medium"
-            )
+            container_severity = _severity_map.get(str(event_details.get("Severity", 3)), "medium")
             hostname = event_details.get("ComputerName", "Unknown Host")
         else:
             detection_name = event_details.get("Name", "Unknown Detection")

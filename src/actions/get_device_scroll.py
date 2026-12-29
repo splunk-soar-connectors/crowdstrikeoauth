@@ -99,9 +99,7 @@ def get_device_scroll(
         if v is not None
     }
 
-    response = client.make_rest_call(
-        CROWDSTRIKE_GET_DEVICE_SCROLL_ENDPOINT, params=query_params
-    )
+    response = client.make_rest_call(CROWDSTRIKE_GET_DEVICE_SCROLL_ENDPOINT, params=query_params)
 
     soar.set_message("Device scroll fetched successfully")
     return [

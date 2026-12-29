@@ -32,8 +32,9 @@ repos:
     rev: v0.17.8
     hooks:
       - id: ruff
-        args: [ "--fix", "--unsafe-fixes"] # Allow unsafe fixes (ruff pretty strict about what it can fix)
+        args: [--config, pyproject.toml, --fix-only, --no-unsafe-fixes]
       - id: ruff-format
+        args: [--config, pyproject.toml]
   - repo: https://github.com/djlint/djLint
     rev: v1.54.10
     hooks:

@@ -73,9 +73,7 @@ class RunCommandOutput(PermissiveActionOutput):
 
 
 class RunCommandSummary(ActionOutput):
-    cloud_request_id: str | None = OutputField(
-        cef_types=["crowdstrike cloud request id"]
-    )
+    cloud_request_id: str | None = OutputField(cef_types=["crowdstrike cloud request id"])
 
 
 @app.view_handler(template="crowdstrike_command_output.html")
@@ -90,9 +88,7 @@ def run_command_view(outputs: list[RunCommandOutput]) -> dict:
     view_handler=run_command_view,
     summary_type=RunCommandSummary,
 )
-def run_command(
-    params: RunCommandParams, soar: SOARClient, asset: Asset
-) -> list[RunCommandOutput]:
+def run_command(params: RunCommandParams, soar: SOARClient, asset: Asset) -> list[RunCommandOutput]:
     client = get_client(asset)
 
     request_data = {

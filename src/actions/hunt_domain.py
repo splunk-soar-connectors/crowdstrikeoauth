@@ -61,11 +61,7 @@ def hunt_domain_view(outputs: list[HuntDomainOutput]) -> dict:
         for item in data[1:]:
             item.pop("ioc", None)
             item.pop("ioc_type", None)
-    return {
-        "results": [
-            {"data": data, "param": param, "summary": {"device_count": len(data)}}
-        ]
-    }
+    return {"results": [{"data": data, "param": param, "summary": {"device_count": len(data)}}]}
 
 
 @app.action(
@@ -75,9 +71,7 @@ def hunt_domain_view(outputs: list[HuntDomainOutput]) -> dict:
     view_handler=hunt_domain_view,
     summary_type=HuntDomainSummary,
 )
-def hunt_domain(
-    params: HuntDomainParams, soar: SOARClient, asset: Asset
-) -> list[HuntDomainOutput]:
+def hunt_domain(params: HuntDomainParams, soar: SOARClient, asset: Asset) -> list[HuntDomainOutput]:
     client = get_client(asset)
 
     limit = validate_integer(params.limit, "limit")

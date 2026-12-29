@@ -69,18 +69,14 @@ def test_invalid_token_response_fails_before_api_call(client, monkeypatch, respo
 def test_acquisition_error_survives_cleanup_error(client, monkeypatch):
     error = ConnectionError("token acquisition failed")
     monkeypatch.setattr(client, "_make_rest_call", Mock(side_effect=error))
-    monkeypatch.setattr(
-        client, "_save_tokens", Mock(side_effect=OSError("cache write failed"))
-    )
+    monkeypatch.setattr(client, "_save_tokens", Mock(side_effect=OSError("cache write failed")))
     with pytest.raises(ConnectionError) as result:
         client.access_token()
     assert result.value is error
 
 
 def test_new_token_persistence_failure_is_reported(client, monkeypatch):
-    monkeypatch.setattr(
-        client, "_make_rest_call", Mock(return_value={"access_token": "new"})
-    )
+    monkeypatch.setattr(client, "_make_rest_call", Mock(return_value={"access_token": "new"}))
     monkeypatch.setattr(client, "_save_tokens", Mock(side_effect=OSError("disk")))
     with pytest.raises(RuntimeError, match="persist CrowdStrike OAuth token"):
         client.access_token()
@@ -193,9 +189,7 @@ def test_malformed_feed_response_has_connector_error(client, monkeypatch, respon
         ("refreshActiveSessionInterval", "1800"),
     ],
 )
-def test_invalid_feed_fields_have_connector_error(
-    client, monkeypatch, feed_response, field, value
-):
+def test_invalid_feed_fields_have_connector_error(client, monkeypatch, feed_response, field, value):
     response = copy.deepcopy(feed_response)
     response["resources"][0][field] = value
     monkeypatch.setattr(client, "make_rest_call", Mock(return_value=response))
@@ -253,9 +247,7 @@ def test_non_auth_api_failure_does_not_refresh(client, monkeypatch):
     request.assert_called_once()
 
 
-def test_token_persistence_false_result_is_reported(
-    client, asset, state_backend, monkeypatch
-):
+def test_token_persistence_false_result_is_reported(client, asset, state_backend, monkeypatch):
     asset.auth_state.put_all({"unrelated": "preserved"})
     request = Mock(return_value={"access_token": "new"})
     monkeypatch.setattr(client, "_make_rest_call", request)

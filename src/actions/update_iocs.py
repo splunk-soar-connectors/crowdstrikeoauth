@@ -70,9 +70,7 @@ class UpdateIocsParams(Params):
         required=False,
         cef_types=["crowdstrike host group id"],
     )
-    filename: str = Param(
-        description="The filename metadata of the IOC", required=False
-    )
+    filename: str = Param(description="The filename metadata of the IOC", required=False)
 
 
 class UpdateIocsOutput(PermissiveActionOutput):
@@ -104,16 +102,12 @@ def _get_time_string(days: int) -> str:
     read_only=False,
     view_handler=update_iocs_view,
 )
-def update_iocs(
-    params: UpdateIocsParams, soar: SOARClient, asset: Asset
-) -> list[UpdateIocsOutput]:
+def update_iocs(params: UpdateIocsParams, soar: SOARClient, asset: Asset) -> list[UpdateIocsOutput]:
     client = get_client(asset)
 
     ioc_type = get_ioc_type(params.ioc)
 
-    update_data: dict = {
-        "filter": CROWDSTRIKE_FILTER_GET_IOC.format(ioc_type, params.ioc)
-    }
+    update_data: dict = {"filter": CROWDSTRIKE_FILTER_GET_IOC.format(ioc_type, params.ioc)}
 
     if params.action:
         update_data["action"] = params.action
@@ -129,9 +123,7 @@ def update_iocs(
         update_data["severity"] = params.severity
 
     if params.platforms:
-        update_data["platforms"] = [
-            x.strip() for x in params.platforms.split(",") if x.strip()
-        ]
+        update_data["platforms"] = [x.strip() for x in params.platforms.split(",") if x.strip()]
 
     if params.description:
         update_data["description"] = params.description

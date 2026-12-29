@@ -21,7 +21,5 @@ def normalize_ioa_enabled(value: object) -> object:
         return "enable" if value else "disable"
     if isinstance(value, str):
         choice = value.strip().lower()
-        return {"": "preserve", "true": "enable", "false": "disable"}.get(
-            choice, choice
-        )
+        return {"": "preserve", "true": "enable", "false": "disable"}.get(choice, choice)
     return value

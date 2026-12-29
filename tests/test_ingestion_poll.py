@@ -113,9 +113,7 @@ def test_failures_preserve_durable_checkpoint(
 
         response.iter_lines.side_effect = lines
     elif failure == "parse":
-        monkeypatch.setattr(
-            parser, "parse_events", Mock(side_effect=ValueError("parse failed"))
-        )
+        monkeypatch.setattr(parser, "parse_events", Mock(side_effect=ValueError("parse failed")))
     elif failure in {"no_results", "incomplete_result", "model"}:
         results = (
             []
@@ -146,9 +144,7 @@ def test_failures_preserve_durable_checkpoint(
 
 
 @pytest.mark.parametrize("manual,lines", [(False, []), (True, None)])
-def test_empty_and_manual_polls_preserve_checkpoint(
-    poll, asset, state_backend, manual, lines
-):
+def test_empty_and_manual_polls_preserve_checkpoint(poll, asset, state_backend, manual, lines):
     response, _, _ = poll
     before = copy.deepcopy(state_backend.stored)
     if lines is not None:
@@ -168,9 +164,7 @@ def test_empty_and_manual_polls_preserve_checkpoint(
         b'{"metadata":{"eventType":"DetectionSummaryEvent"},"event":{}}',
     ],
 )
-def test_malformed_records_allow_valid_events_to_commit(
-    poll, asset, detection_event, record
-):
+def test_malformed_records_allow_valid_events_to_commit(poll, asset, detection_event, record):
     response, _, save = poll
     response.iter_lines.side_effect = lambda **kwargs: iter(
         [
@@ -258,9 +252,7 @@ def test_missing_hostname_does_not_block_ingestion(
         ("hostname", []),
     ],
 )
-def test_invalid_detection_structure_is_skipped(
-    poll, asset, detection_event, field, value
-):
+def test_invalid_detection_structure_is_skipped(poll, asset, detection_event, field, value):
     event = detection_event()
     if field == "offset":
         event["metadata"][field] = value
@@ -324,9 +316,7 @@ def test_checkpoint_does_not_regress(poll, asset, detection_event):
     assert asset.ingest_state["last_offset_id"] == 100
 
 
-def test_later_tenant_failure_rolls_back_all_checkpoints(
-    poll, client, asset, state_backend
-):
+def test_later_tenant_failure_rolls_back_all_checkpoints(poll, client, asset, state_backend):
     asset.subtenants = "child"
     before = copy.deepcopy(state_backend.stored)
     client.get_datafeed.side_effect = [
@@ -347,9 +337,7 @@ def test_duplicate_container_reuses_artifacts_and_commits(poll, asset):
 
 
 @pytest.mark.parametrize("collate", [False, True])
-@pytest.mark.parametrize(
-    "event_type", ["DetectionSummaryEvent", "EppDetectionSummaryEvent"]
-)
+@pytest.mark.parametrize("event_type", ["DetectionSummaryEvent", "EppDetectionSummaryEvent"])
 @pytest.mark.parametrize("sub_events", [False, True])
 def test_automation_templates_and_identifiers(
     detection_event, monkeypatch, collate, event_type, sub_events
@@ -359,9 +347,7 @@ def test_automation_templates_and_identifiers(
     assert results
     assert all(result["container"]["run_automation"] is False for result in results)
     assert all(
-        artifact["run_automation"] is True
-        for result in results
-        for artifact in result["artifacts"]
+        artifact["run_automation"] is True for result in results for artifact in result["artifacts"]
     )
     expected_ids = [
         [artifact["source_data_identifier"] for artifact in result["artifacts"]]
@@ -377,14 +363,10 @@ def test_automation_templates_and_identifiers(
     assert [r["container"]["source_data_identifier"] for r in results] == [
         r["container"]["source_data_identifier"] for r in legacy
     ]
-    assert all(
-        item.run_automation is False for item in connector._yield_results(legacy)
-    )
+    assert all(item.run_automation is False for item in connector._yield_results(legacy))
 
 
-def test_new_artifact_preceding_duplicate_still_requests_automation(
-    poll, detection_event
-):
+def test_new_artifact_preceding_duplicate_still_requests_automation(poll, detection_event):
     poll[0].iter_lines.side_effect = lambda **kwargs: iter(
         [
             json.dumps(detection_event(41, sub_events=False)).encode(),
@@ -463,16 +445,12 @@ def test_legacy_checkpoint_migration_is_not_repeated(poll, asset, state_backend)
     assert asset.ingest_state["last_offset_id"] == 43
 
 
-def test_subtenant_success_keeps_separate_checkpoint(
-    poll, asset, client, detection_event
-):
+def test_subtenant_success_keeps_separate_checkpoint(poll, asset, client, detection_event):
     asset.subtenants = "child"
     asset.ingest_state["last_offset_id_child"] = 5
     responses = [Mock(status_code=200), Mock(status_code=200)]
     for response, offset in zip(responses, [42, 7], strict=True):
-        response.iter_lines.return_value = iter(
-            [json.dumps(detection_event(offset)).encode()]
-        )
+        response.iter_lines.return_value = iter([json.dumps(detection_event(offset)).encode()])
     client.stream_datafeed.side_effect = responses
     assert run_poll() is True
     assert asset.ingest_state["last_offset_id"] == 43

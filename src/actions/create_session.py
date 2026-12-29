@@ -28,8 +28,7 @@ class CreateSessionParams(Params):
     )
     queue_offline: bool = Param(
         description=(
-            "Queue commands for offline devices, will execute when system comes "
-            "back online"
+            "Queue commands for offline devices, will execute when system comes back online"
         ),
         required=False,
         default=False,

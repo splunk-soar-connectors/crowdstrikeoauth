@@ -79,9 +79,7 @@ class GetIndicatorOutput(PermissiveActionOutput):
     modified_by: str | None = None
     modified_on: str | None = None
     modified_timestamp: str | None = OutputField(cef_types=["date"])
-    platforms: list[str] | None = OutputField(
-        cef_types=["crowdstrike indicator platforms"]
-    )
+    platforms: list[str] | None = OutputField(cef_types=["crowdstrike indicator platforms"])
     severity: str | None = OutputField(cef_types=["severity"])
     source: str | None = None
     tags: list[str] | None = None
@@ -110,9 +108,7 @@ def get_indicator(
     if ioc_type:
         ioc_type = ioc_type.lower()
         if ioc_type not in ["sha256", "md5", "domain", "ipv4", "ipv6"]:
-            raise ValueError(
-                CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format("indicator_type")
-            )
+            raise ValueError(CROWDSTRIKE_VALUE_LIST_MESSAGE_ERROR.format("indicator_type"))
 
     ioc = params.indicator_value
     resource_id = params.resource_id
@@ -136,9 +132,7 @@ def get_indicator(
         else:
             resp_json = client.make_rest_call(
                 CROWDSTRIKE_GET_COMBINED_CUSTOM_INDICATORS_ENDPOINT,
-                params={
-                    "filter": CROWDSTRIKE_FILTER_GET_CUSTOM_IOC.format(ioc_type, ioc)
-                },
+                params={"filter": CROWDSTRIKE_FILTER_GET_CUSTOM_IOC.format(ioc_type, ioc)},
             )
         resources = resp_json.get("resources", [])
     except Exception as e:

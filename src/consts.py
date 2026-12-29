@@ -78,19 +78,11 @@ DEFAULT_BLANK_LINES_ALLOWABLE_LIMIT = 50
 # Status messages for the app
 CROWDSTRIKE_SUCC_CONNECTIVITY_TEST = "Test connectivity passed"
 CROWDSTRIKE_CONNECTIVITY_TEST_ERROR = "Test connectivity failed"
-CROWDSTRIKE_FROM_SERVER_ERROR = (
-    "Error from Server, Status Code: {status}, Message: {message}"
-)
+CROWDSTRIKE_FROM_SERVER_ERROR = "Error from Server, Status Code: {status}, Message: {message}"
 CROWDSTRIKE_END_TIME_LT_START_TIME_ERROR = "End time less than start time"
-CROWDSTRIKE_INVALID_LIMIT = (
-    "Please provide non-zero positive integer in limit parameter"
-)
-CROWDSTRIKE_HTML_ERROR = (
-    "Bad Request - Invalid URL HTTP Error 400. The request URL is invalid"
-)
-CROWDSTRIKE_NO_PARAMETER_ERROR = (
-    "One of the parameters (device_id or hostname) must be provided"
-)
+CROWDSTRIKE_INVALID_LIMIT = "Please provide non-zero positive integer in limit parameter"
+CROWDSTRIKE_HTML_ERROR = "Bad Request - Invalid URL HTTP Error 400. The request URL is invalid"
+CROWDSTRIKE_NO_PARAMETER_ERROR = "One of the parameters (device_id or hostname) must be provided"
 CROWDSTRIKE_INVALID_INPUT_ERROR = "Please provide valid inputs"
 CROWDSTRIKE_INVALID_DEVICE_ID_AND_HOSTNAME_ERROR = (
     "Please provide valid device_id and hostname parameters"
@@ -100,17 +92,15 @@ CROWDSTRIKE_INVALID_HOSTNAME_ERROR = "Please provide valid hostname parameter"
 CROWDSTRIKE_UNSUPPORTED_HASH_TYPE_ERROR = "Unsupported hash type"
 CROWDSTRIKE_API_UNSUPPORTED_METHOD_ERROR = "Unsupported method"
 CROWDSTRIKE_SERVER_CONNECTIVITY_ERROR = "Connection failed"
-CROWDSTRIKE_JSON_PARSE_ERROR = (
-    "Unable to parse reply as a Json, raw string reply: '{raw_text}'"
-)
+CROWDSTRIKE_JSON_PARSE_ERROR = "Unable to parse reply as a Json, raw string reply: '{raw_text}'"
 CROWDSTRIKE_SUCC_SET_STATUS_ERROR = "Successfully set status"
 CROWDSTRIKE_NO_MORE_FEEDS_AVAILABLE = "No more feeds available"
-CROWDSTRIKE_GETTING_EVENTS_MESSAGE = "Getting maximum {max_events} events from id {lower_id} onwards (ids might not be contiguous)"
+CROWDSTRIKE_GETTING_EVENTS_MESSAGE = (
+    "Getting maximum {max_events} events from id {lower_id} onwards (ids might not be contiguous)"
+)
 CROWDSTRIKE_CONNECTIVITY_ERROR = "Error connecting to server"
 CROWDSTRIKE_REFRESH_TOKEN_ERROR = "Error while refreshing token"  # noqa: S105
-CROWDSTRIKE_FROM_SERVER_ERROR = (
-    "Error from Server, Status Code: {status}, Message: {message}"
-)
+CROWDSTRIKE_FROM_SERVER_ERROR = "Error from Server, Status Code: {status}, Message: {message}"
 CROWDSTRIKE_USING_BASE_URL_ERROR = "Using base url: {base_url}"
 CROWDSTRIKE_META_KEY_EMPTY_ERROR = "Meta key empty or not present"
 CROWDSTRIKE_RESOURCES_KEY_EMPTY_ERROR = (
@@ -123,7 +113,9 @@ CROWDSTRIKE_EVENTS_FETCH_ERROR = "Error occurred while fetching the DetectionSum
 CROWDSTRIKE_LIMIT_VALIDATION_ALLOW_ZERO_MESSAGE = (
     "Please provide zero or a valid positive integer value in the {parameter} parameter"
 )
-CROWDSTRIKE_LIMIT_VALIDATION_MESSAGE = "Please provide a valid non-zero positive integer value in the {parameter} parameter"
+CROWDSTRIKE_LIMIT_VALIDATION_MESSAGE = (
+    "Please provide a valid non-zero positive integer value in the {parameter} parameter"
+)
 CROWDSTRIKE_SUCC_GET_ALERT = "Indicator fetched successfully"
 CROWDSTRIKE_SUCC_POST_ALERT = "Indicator uploaded successfully"
 CROWDSTRIKE_SUCC_DELETE_ALERT = "Indicator deleted successfully"
@@ -134,10 +126,10 @@ CROWDSTRIKE_MISSING_PARAMETER_MESSAGE_ERROR = (
 CROWDSTRIKE_MISSING_INDICATOR_VALUE_MESSAGE_ERROR = "Please provide indicator value"
 CROWDSTRIKE_MISSING_INDICATOR_TYPE_MESSAGE_ERROR = "Please provide indicator type"
 CROWDSTRIKE_COMPLETED = "Completed {0:.0%}"
-CROWDSTRIKE_VALIDATE_INTEGER_MESSAGE = (
-    "Please provide a valid integer value in the {key} parameter"
+CROWDSTRIKE_VALIDATE_INTEGER_MESSAGE = "Please provide a valid integer value in the {key} parameter"
+CROWDSTRIKE_UNAVAILABLE_MESSAGE_ERROR = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
 )
-CROWDSTRIKE_UNAVAILABLE_MESSAGE_ERROR = "Error message unavailable. Please check the asset configuration and|or action parameters"
 CROWDSTRIKE_UNICODE_DAMMIT_TYPE_MESSAGE_ERROR = "Error occurred while connecting to the Crowdstrike server. Please check the asset configuration and|or the action parameters."
 CROWDSTRIKE_INVALID_QUERY_ENDPOINT_MESSAGE_ERROR = (
     "Invalid endpoint. The endpoint must be a query endpoint"
@@ -146,21 +138,15 @@ CROWDSTRIKE_STATUS_CODE_MESSAGE = "Status Code: 404"
 CROWDSTRIKE_STATUS_CODE_CHECK_MESSAGE = "Error details: 404"
 CROWDSTRIKE_PULLED_EVENTS_MESSAGE = "Pulled {0} detection events"
 CROWDSTRIKE_NO_DATA_MESSAGE = "No data, terminating loop"
-CROWDSTRIKE_REACHED_CR_LF_COUNT_MESSAGE = (
-    "CR/LF received on iteration: {} - terminating loop"
-)
+CROWDSTRIKE_REACHED_CR_LF_COUNT_MESSAGE = "CR/LF received on iteration: {} - terminating loop"
 CROWDSTRIKE_RECEIVED_CR_LF_MESSAGE = "CR/LF received on iteration {} - continuing"
 CROWDSTRIKE_BLANK_LINES_COUNT_MESSAGE = "Total blank lines count: {}"
 CROWDSTRIKE_GOT_EVENTS_MESSAGE = "Got {0} detection events"
 
 CROWDSTRIKE_FILTER_REQUEST_STR = '{0}rest/container?page_size=0&_filter_asset={1}&_filter_name__contains="{2}"&_filter_start_time__gte="{3}"'
 CROWDSTRIKE_FILTER_GET_IOC = "type:'{}'+value:'{}'"
-CROWDSTRIKE_FILTER_GET_CUSTOM_IOC = (
-    "(type:'{}' + value:'{}') + (deleted:'true', deleted: 'false')"
-)
-CROWDSTRIKE_FILTER_GET_CUSTOM_IOC_RESOURCE_ID = (
-    "id:'{}' + (deleted:'true', deleted: 'false')"
-)
+CROWDSTRIKE_FILTER_GET_CUSTOM_IOC = "(type:'{}' + value:'{}') + (deleted:'true', deleted: 'false')"
+CROWDSTRIKE_FILTER_GET_CUSTOM_IOC_RESOURCE_ID = "id:'{}' + (deleted:'true', deleted: 'false')"
 CROWDSTRIKE_STATE_FILE_CORRUPT_ERROR = (
     "Error occurred while loading the state file due to it's unexpected format. "
     "Resetting the state file with the default format. Please try again."
@@ -170,9 +156,7 @@ CROWDSTRIKE_DECRYPTION_ERROR = "Error occurred while decrypting the state file"
 CROWDSTRIKEOAUTH_EMPTY_RESPONSE_ERROR = (
     "Status Code {code}. Empty response and no information in the header"
 )
-CROWDSTRIKE_ERROR_INVALID_ACTION_PARAM = (
-    "Please provide a valid value in the '{key}' parameter"
-)
+CROWDSTRIKE_ERROR_INVALID_ACTION_PARAM = "Please provide a valid value in the '{key}' parameter"
 # endpoint
 CROWDSTRIKE_OAUTH_TOKEN_ENDPOINT = "/oauth2/token"  # noqa: S105
 CROWDSTRIKE_GET_DEVICE_ID_ENDPOINT = "/devices/queries/devices/v1"
@@ -185,12 +169,8 @@ CROWDSTRIKE_GROUP_DEVICE_ACTION_ENDPOINT = "/devices/entities/host-group-actions
 
 CROWDSTRIKE_RTR_SESSION_ENDPOINT = "/real-time-response/entities/sessions/v1"
 CROWDSTRIKE_GET_RTR_SESSION_ID_ENDPOINT = "/real-time-response/queries/sessions/v1"
-CROWDSTRIKE_GET_RTR_SESSION_DETAILS_ENDPOINT = (
-    "/real-time-response/entities/sessions/GET/v1"
-)
-CROWDSTRIKE_COMMAND_ACTION_ENDPOINT = (
-    "/real-time-response/entities/active-responder-command/v1"
-)
+CROWDSTRIKE_GET_RTR_SESSION_DETAILS_ENDPOINT = "/real-time-response/entities/sessions/GET/v1"
+CROWDSTRIKE_COMMAND_ACTION_ENDPOINT = "/real-time-response/entities/active-responder-command/v1"
 CROWDSTRIKE_RTR_ADMIN_GET_PUT_FILES = "/real-time-response/queries/put-files/v1"
 CROWDSTRIKE_RTR_ADMIN_PUT_FILES = "/real-time-response/entities/put-files/v1"
 CROWDSTRIKE_ADMIN_COMMAND_ENDPOINT = "/real-time-response/entities/admin-command/v1"
@@ -226,9 +206,7 @@ CROWDSTRIKE_GET_FULL_REPORT_ENDPOINT = "/falconx/entities/reports/v1"
 CROWDSTRIKE_DOWNLOAD_REPORT_ENDPOINT = "/falconx/entities/artifacts/v1"
 CROWDSTRIKE_UPLOAD_FILE_ENDPOINT = "/samples/entities/samples/v2"
 CROWDSTRIKE_DETONATE_RESOURCE_ENDPOINT = "/falconx/entities/submissions/v1"
-CROWDSTRIKE_GET_ZERO_TRUST_ASSESSMENT_ENDPOINT = (
-    "/zero-trust-assessment/entities/assessments/v1"
-)
+CROWDSTRIKE_GET_ZERO_TRUST_ASSESSMENT_ENDPOINT = "/zero-trust-assessment/entities/assessments/v1"
 
 CROWDSTRIKE_BASE_ENDPOINT = "/sensors/entities/datafeed/v2"
 CROWDSTRIKE_FALCONX_API_LIMIT = 5000
@@ -292,9 +270,7 @@ CROWDSTRIKE_IOA_LIST_TYPES_ENDPOINT = "/ioarules/queries/rule-types/v1"
 CROWDSTRIKE_IOA_GET_TYPE_ENDPOINT = "/ioarules/entities/rule-types/v1"
 CROWDSTRIKE_IOA_CREATE_RULE_ENDPOINT = "/ioarules/entities/rules/v1"
 
-CROWDSTRIKE_UPDATE_PREVENTION_ACTIONS_ENDPOINT = (
-    "/policy/entities/prevention-actions/v1"
-)
+CROWDSTRIKE_UPDATE_PREVENTION_ACTIONS_ENDPOINT = "/policy/entities/prevention-actions/v1"
 
 CROWDSTRIKE_UPDATE_ALERT_ENDPOINT = "/alerts/entities/alerts/v3"
 CROWDSTRIKE_GET_ALERT_DETAILS_ENDPOINT = "/alerts/entities/alerts/v2"

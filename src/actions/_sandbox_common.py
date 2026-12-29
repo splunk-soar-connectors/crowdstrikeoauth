@@ -185,9 +185,7 @@ def fetch_reports(
 
 def report_summary(reports: list) -> SandboxReportSummary:
     if len(reports) == 1 and "verdict" in reports[0]:
-        return SandboxReportSummary(
-            verdict=reports[0]["verdict"], total_reports=len(reports)
-        )
+        return SandboxReportSummary(verdict=reports[0]["verdict"], total_reports=len(reports))
     return SandboxReportSummary(total_reports=len(reports))
 
 
@@ -305,9 +303,7 @@ def poll_for_detonation(
     counter = 0
     prev_resources: list = []
     while counter < poll_interval:
-        logger.progress(
-            f"Waiting for Falcon Sandbox report, poll {counter + 1}/{poll_interval}..."
-        )
+        logger.progress(f"Waiting for Falcon Sandbox report, poll {counter + 1}/{poll_interval}...")
         response = client.make_rest_call(
             CROWDSTRIKE_DETONATE_RESOURCE_ENDPOINT, params={"ids": resource_id}
         )
@@ -318,9 +314,7 @@ def poll_for_detonation(
             return [], "success"
 
         if resources and resources[0].get("state") not in ("success", "running"):
-            raise ValueError(
-                f"Analysis of the report failed for resource id : {resource_id}"
-            )
+            raise ValueError(f"Analysis of the report failed for resource id : {resource_id}")
 
         counter += 1
         time.sleep(60)

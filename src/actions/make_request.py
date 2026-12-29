@@ -47,16 +47,12 @@ class CrowdStrikeMakeRequestOutput(ActionOutput):
     response_body: str = OutputField(example_values=['{"resources": [], "errors": []}'])
 
     @classmethod
-    def from_response(
-        cls, response: requests.Response
-    ) -> "CrowdStrikeMakeRequestOutput":
+    def from_response(cls, response: requests.Response) -> "CrowdStrikeMakeRequestOutput":
         return cls(status_code=response.status_code, response_body=response.text)
 
 
 @app.make_request()
-def http_action(
-    params: CrowdStrikeMakeRequestParams, asset: Asset
-) -> CrowdStrikeMakeRequestOutput:
+def http_action(params: CrowdStrikeMakeRequestParams, asset: Asset) -> CrowdStrikeMakeRequestOutput:
     if params.endpoint.startswith(("http://", "https://")):
         raise ActionFailure(
             f"Invalid endpoint: {params.endpoint}. Do not include the base URL — "
@@ -65,9 +61,7 @@ def http_action(
 
     client = CrowdStrikeClient(asset)
 
-    endpoint = (
-        params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
-    )
+    endpoint = params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
     url = f"{client._base_url}{endpoint}"
 
     access_token = client.access_token()

@@ -67,9 +67,7 @@ def delete_ioa_rule_group(
     )
 
     resources_affected = resp_json["meta"]["writes"]["resources_affected"]
-    soar.set_summary(
-        DeleteIoaRuleGroupSummary(resources_affected=str(resources_affected))
-    )
+    soar.set_summary(DeleteIoaRuleGroupSummary(resources_affected=str(resources_affected)))
     soar.set_message(f"Deleted {resources_affected} rule groups")
 
     return DeleteIoaRuleGroupOutput(**resp_json)

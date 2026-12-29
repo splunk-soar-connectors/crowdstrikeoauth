@@ -85,14 +85,10 @@ def resolve_epp_alerts(
         method="patch",
     )
 
-    resources_affected = (
-        response.get("meta", {}).get("writes", {}).get("resources_affected", 0)
-    )
+    resources_affected = response.get("meta", {}).get("writes", {}).get("resources_affected", 0)
     if resources_affected != len(composite_ids):
         errors = [error.get("message") for error in response.get("errors", [])]
-        raise ValueError(
-            "Errors occurred while updating alerts: {}".format("\r\n".join(errors))
-        )
+        raise ValueError("Errors occurred while updating alerts: {}".format("\r\n".join(errors)))
 
     soar.set_summary(ResolveEppAlertsSummary(alerts_affected=resources_affected))
     soar.set_message(f"Alerts affected: {resources_affected}")

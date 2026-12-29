@@ -35,9 +35,7 @@ def _client(*responses: dict) -> CrowdStrikeClient:
 
 
 def test_paginator_rejects_empty_nonterminal_page() -> None:
-    client = _client(
-        {"meta": {"pagination": {"offset": 0, "total": 2}}, "resources": []}
-    )
+    client = _client({"meta": {"pagination": {"offset": 0, "total": 2}}, "resources": []})
 
     with pytest.raises(Exception, match="made no progress"):
         client.paginator("/queries/example/v1")

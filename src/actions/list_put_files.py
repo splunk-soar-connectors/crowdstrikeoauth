@@ -55,9 +55,7 @@ class ListPutFilesSummary(ActionOutput):
 
 
 @app.action(
-    description=(
-        "Queries for files uploaded to Crowdstrike for use with the RTR `put` command"
-    ),
+    description=("Queries for files uploaded to Crowdstrike for use with the RTR `put` command"),
     action_type="investigate",
     read_only=True,
     render_as="table",

@@ -145,9 +145,7 @@ class CrowdStrikeClient:
         token_key = self._token_key(member_cid)
 
         try:
-            resp_json = self._make_rest_call(
-                url, headers=headers, data=data, method="post"
-            )
+            resp_json = self._make_rest_call(url, headers=headers, data=data, method="post")
             if not self._valid_token(resp_json):
                 raise ValueError("CrowdStrike token response has no valid access_token")
         except Exception:
@@ -185,9 +183,7 @@ class CrowdStrikeClient:
         Returns a dict with keys: data_feed_url, token, refresh_url, refresh_interval.
         """
         params = {"appId": app_id.replace("-", "")}
-        resp = self.make_rest_call(
-            CROWDSTRIKE_BASE_ENDPOINT, params=params, subtenant=subtenant
-        )
+        resp = self.make_rest_call(CROWDSTRIKE_BASE_ENDPOINT, params=params, subtenant=subtenant)
 
         if not isinstance(resp, dict):
             raise ValueError("CrowdStrike datafeed response must be an object")
@@ -217,14 +213,10 @@ class CrowdStrikeClient:
 
         refresh_url = resources[0].get("refreshActiveSessionURL")
         if not isinstance(refresh_url, str) or not refresh_url.strip():
-            raise ValueError(
-                "CrowdStrike refreshActiveSessionURL is missing or invalid"
-            )
+            raise ValueError("CrowdStrike refreshActiveSessionURL is missing or invalid")
         refresh_interval = resources[0].get("refreshActiveSessionInterval", 1800)
         if type(refresh_interval) is not int or refresh_interval <= 0:
-            raise ValueError(
-                "CrowdStrike refreshActiveSessionInterval must be a positive integer"
-            )
+            raise ValueError("CrowdStrike refreshActiveSessionInterval must be a positive integer")
 
         return {
             "data_feed_url": data_feed_url,
@@ -242,17 +234,11 @@ class CrowdStrikeClient:
             "Connection": "Keep-Alive",
         }
         try:
-            return requests.request(
-                "get", url, headers=headers, stream=True, timeout=(30, None)
-            )
+            return requests.request("get", url, headers=headers, stream=True, timeout=(30, None))
         except Exception as e:
-            raise ConnectionError(
-                f"{CROWDSTRIKE_CONNECTIVITY_ERROR}. Details: {e}"
-            ) from e
+            raise ConnectionError(f"{CROWDSTRIKE_CONNECTIVITY_ERROR}. Details: {e}") from e
 
-    def refresh_datafeed_session(
-        self, refresh_url: str, subtenant: str | None = None
-    ) -> None:
+    def refresh_datafeed_session(self, refresh_url: str, subtenant: str | None = None) -> None:
         """Refresh an active streaming session using the OAuth bearer token."""
         headers = {
             "Connection": "Keep-Alive",
@@ -409,11 +395,7 @@ class CrowdStrikeClient:
     def _process_response(self, response, is_download: bool = False):
         content_type = response.headers.get("Content-Type", "")
 
-        if (
-            not self._stream_file_data
-            and not response.text
-            and 200 <= response.status_code < 399
-        ):
+        if not self._stream_file_data and not response.text and 200 <= response.status_code < 399:
             return {}
 
         if "json" in content_type or "text/javascript" in content_type:
@@ -432,9 +414,7 @@ class CrowdStrikeClient:
     def _process_empty_response(self, response):
         if response.status_code in CROWDSTRIKE_API_SUCC_CODES:
             return {}
-        raise Exception(
-            CROWDSTRIKEOAUTH_EMPTY_RESPONSE_ERROR.format(code=response.status_code)
-        )
+        raise Exception(CROWDSTRIKEOAUTH_EMPTY_RESPONSE_ERROR.format(code=response.status_code))
 
     def _process_html_response(self, response):
         status_code = response.status_code
@@ -464,8 +444,7 @@ class CrowdStrikeClient:
         if 200 <= response.status_code < 399:
             if errors:
                 error_msg = ", ".join(
-                    "{} - {}".format(err.get("code"), err.get("message"))
-                    for err in errors
+                    "{} - {}".format(err.get("code"), err.get("message")) for err in errors
                 )
                 raise Exception(f"Error from server. Error details: {error_msg}")
             return resp_json
@@ -640,10 +619,7 @@ class CrowdStrikeClient:
                         or bool(next_offset)
                         or bool(pagination.get("next_page"))
                         or subtenant_index < len(subtenants) - 1
-                        or (
-                            self._last_hunt_total_known
-                            and self._last_hunt_total > limit
-                        )
+                        or (self._last_hunt_total_known and self._last_hunt_total > limit)
                     )
                     return list_ids[:limit]
 
@@ -699,9 +675,7 @@ class CrowdStrikeClient:
             return id_tenant_map
         return list(id_tenant_map.keys())
 
-    def _set_error_flag_inputs(
-        self, list_items: list, key: str, subtenant: str | None = None
-    ):
+    def _set_error_flag_inputs(self, list_items: list, key: str, subtenant: str | None = None):
         """Resolve device IDs/hostnames to confirmed device IDs.
 
         Returns (flag, confirmed_ids). ``flag`` is True when some inputs could not
@@ -782,9 +756,7 @@ class CrowdStrikeClient:
             hostnames = " ".join(x.strip() for x in hostname.split(",")).split()
             if not hostnames:
                 raise ValueError(CROWDSTRIKE_INVALID_INPUT_ERROR)
-            hostname_flag, interim = self._set_error_flag_inputs(
-                hostnames, "hostname", subtenant
-            )
+            hostname_flag, interim = self._set_error_flag_inputs(hostnames, "hostname", subtenant)
             intermediate_device_ids.extend(interim)
 
         if device_id_flag and hostname_flag:
@@ -833,9 +805,7 @@ class CrowdStrikeClient:
         resource_details_list: list = []
         while id_list:
             batch = id_list[: min(100, len(id_list))]
-            response = self.make_rest_call(
-                endpoint, json_data={"ids": batch}, method="post"
-            )
+            response = self.make_rest_call(endpoint, json_data={"ids": batch}, method="post")
             if response.get("resources"):
                 resource_details_list.extend(response["resources"])
             del id_list[: min(100, len(id_list))]
@@ -851,9 +821,7 @@ class CrowdStrikeClient:
             if subtenant == "main":
                 subtenant = None
         else:
-            id_tenant_map = self.get_ids_with_subtenants(
-                CROWDSTRIKE_GET_DEVICE_ID_ENDPOINT
-            )
+            id_tenant_map = self.get_ids_with_subtenants(CROWDSTRIKE_GET_DEVICE_ID_ENDPOINT)
             subtenant = id_tenant_map.get(param.get("device_id"))
 
         list_ids = self.check_device_params(param, subtenant)
@@ -891,9 +859,7 @@ class CrowdStrikeClient:
             while list_ids:
                 batch = list_ids[: min(100, len(list_ids))]
                 data = {
-                    "action_parameters": [
-                        {"name": "filter", "value": f"(device_id:{batch})"}
-                    ],
+                    "action_parameters": [{"name": "filter", "value": f"(device_id:{batch})"}],
                     "ids": [param.get("host_group_id")],
                 }
                 response = self.make_rest_call(
@@ -903,9 +869,7 @@ class CrowdStrikeClient:
                     method="post",
                 )
                 if not response.get("resources"):
-                    raise ValueError(
-                        "No action could be performed on the provided devices"
-                    )
+                    raise ValueError("No action could be performed on the provided devices")
                 results.extend(response["resources"])
                 del list_ids[: min(100, len(list_ids))]
             return results
@@ -936,9 +900,7 @@ class CrowdStrikeClient:
                     previous_response_sequence = None
                     for _page in range(MAX_PAGINATION_PAGES):
                         if time.monotonic() >= deadline:
-                            raise Exception(
-                                "Timeout while fetching command result sequences"
-                            )
+                            raise Exception("Timeout while fetching command result sequences")
                         params = {
                             "cloud_request_id": cloud_request_id,
                             "sequence_id": sequence_id,
@@ -955,17 +917,13 @@ class CrowdStrikeClient:
                         if errors:
                             raise Exception(
                                 "Errors occurred while executing command: {}".format(
-                                    "\r\n".join(
-                                        str(error.get("message")) for error in errors
-                                    )
+                                    "\r\n".join(str(error.get("message")) for error in errors)
                                 )
                             )
 
                         page_resources = resp_json.get("resources", [])
                         if not page_resources:
-                            raise Exception(
-                                "Command result sequence returned no resources"
-                            )
+                            raise Exception("Command result sequence returned no resources")
                         resource = page_resources[0]
                         if resource.get("stderr"):
                             raise Exception(
@@ -989,15 +947,11 @@ class CrowdStrikeClient:
                         previous_response_sequence = response_sequence
 
                         sequence_id += 1
-                    raise Exception(
-                        "Command results exceeded the maximum sequence count"
-                    )
+                    raise Exception("Command results exceeded the maximum sequence count")
             elif len(resp_json.get("errors", [])):
                 errors = [err.get("message") for err in resp_json.get("errors")]
                 raise Exception(
-                    "Errors occurred while executing command: {}".format(
-                        "\r\n".join(errors)
-                    )
+                    "Errors occurred while executing command: {}".format("\r\n".join(errors))
                 )
 
             time.sleep(min(timeout_segment_length, max(0, deadline - time.monotonic())))

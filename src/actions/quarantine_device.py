@@ -76,9 +76,7 @@ def quarantine_device(
     device_params["action_name"] = "contain"
 
     results = client.perform_device_action(device_params)
-    outputs = [
-        QuarantineDeviceOutput(id=d.get("id"), path=d.get("path")) for d in results
-    ]
+    outputs = [QuarantineDeviceOutput(id=d.get("id"), path=d.get("path")) for d in results]
 
     soar.set_summary(QuarantineDeviceSummary(total_quarantined_device=len(outputs)))
     soar.set_message("Device quarantined successfully")

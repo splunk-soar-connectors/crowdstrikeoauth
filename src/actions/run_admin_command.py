@@ -94,9 +94,7 @@ class RunAdminCommandOutput(PermissiveActionOutput):
 
 
 class RunAdminCommandSummary(ActionOutput):
-    cloud_request_id: str | None = OutputField(
-        cef_types=["crowdstrike cloud request id"]
-    )
+    cloud_request_id: str | None = OutputField(cef_types=["crowdstrike cloud request id"])
 
 
 @app.view_handler(template="crowdstrike_command_output.html")

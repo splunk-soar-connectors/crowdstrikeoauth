@@ -44,9 +44,7 @@ class GetSessionFileParams(Params):
 
 
 class GetSessionFileOutput(PermissiveActionOutput):
-    vault_id: str | None = OutputField(
-        cef_types=["sha1", "vault id"], column_name="Vault ID"
-    )
+    vault_id: str | None = OutputField(cef_types=["sha1", "vault id"], column_name="Vault ID")
     hash: str | None = OutputField(cef_types=["sha1"], column_name="Hash")
     name: str | None = None
     size: int | None = None

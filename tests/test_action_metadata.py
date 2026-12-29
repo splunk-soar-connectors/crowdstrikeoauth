@@ -24,11 +24,5 @@ def test_run_query_requires_approval() -> None:
 
 
 def test_document_passwords_generate_string_parameters() -> None:
-    assert (
-        DetonateFileParams._to_json_schema()["document_password"]["data_type"]
-        == "string"
-    )
-    assert (
-        DetonateUrlParams._to_json_schema()["document_password"]["data_type"]
-        == "string"
-    )
+    assert DetonateFileParams._to_json_schema()["document_password"]["data_type"] == "string"
+    assert DetonateUrlParams._to_json_schema()["document_password"]["data_type"] == "string"

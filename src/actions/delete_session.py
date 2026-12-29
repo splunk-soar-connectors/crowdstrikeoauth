@@ -53,9 +53,7 @@ def delete_session(
     )
 
     soar.set_summary(
-        DeleteSessionSummary(
-            results=f"Successfully removed session: {params.session_id}"
-        )
+        DeleteSessionSummary(results=f"Successfully removed session: {params.session_id}")
     )
     soar.set_message("Session ended successfully")
     return DeleteSessionOutput(**resp_json)

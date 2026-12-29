@@ -33,9 +33,7 @@ def test_widget_templates_compile_with_jinja() -> None:
 def test_widget_templates_extend_before_emitting_content() -> None:
     for template in Path("templates").glob("*.html"):
         assert (
-            template.read_text()
-            .lstrip()
-            .startswith("{% extends 'widgets/widget_template.html' %}")
+            template.read_text().lstrip().startswith("{% extends 'widgets/widget_template.html' %}")
         ), f"{template} emits content before extending the SOAR widget"
 
 
@@ -55,9 +53,7 @@ def test_device_scroll_renders_parent_before_license_comment() -> None:
         ),
         autoescape=True,
     )
-    rendered = environment.get_template("crowdstrike_get_device_scroll.html").render(
-        results=[]
-    )
+    rendered = environment.get_template("crowdstrike_get_device_scroll.html").render(results=[])
     assert rendered.startswith("<section>")
 
 

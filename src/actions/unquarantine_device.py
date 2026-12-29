@@ -75,9 +75,7 @@ def unquarantine_device(
     device_params["action_name"] = "lift_containment"
 
     results = client.perform_device_action(device_params)
-    outputs = [
-        UnquarantineDeviceOutput(id=d.get("id"), path=d.get("path")) for d in results
-    ]
+    outputs = [UnquarantineDeviceOutput(id=d.get("id"), path=d.get("path")) for d in results]
 
     soar.set_summary(UnquarantineDeviceSummary(total_unquarantined_device=len(outputs)))
     soar.set_message("Device unquarantined successfully")

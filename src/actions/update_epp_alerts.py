@@ -108,12 +108,8 @@ def update_epp_alerts(
 
     if params.status:
         if params.status not in CROWDSTRIKE_EPP_ALERT_STATUSES:
-            raise ValueError(
-                CROWDSTRIKE_ERROR_INVALID_ACTION_PARAM.format(key="status")
-            )
-        data["action_parameters"].append(
-            {"name": "update_status", "value": params.status}
-        )
+            raise ValueError(CROWDSTRIKE_ERROR_INVALID_ACTION_PARAM.format(key="status"))
+        data["action_parameters"].append({"name": "update_status", "value": params.status})
 
     assigned_to_user = params.assigned_to_user
     if params.unassign:
@@ -125,9 +121,7 @@ def update_epp_alerts(
             assign_action = "assign_to_uuid"
         else:
             assign_action = "assign_to_name"
-        data["action_parameters"].append(
-            {"name": assign_action, "value": assigned_to_user}
-        )
+        data["action_parameters"].append({"name": assign_action, "value": assigned_to_user})
 
     if params.add_tags:
         for tag in (tag.strip() for tag in params.add_tags.split(",")):
@@ -148,9 +142,7 @@ def update_epp_alerts(
         )
 
     if params.comment:
-        data["action_parameters"].append(
-            {"name": "append_comment", "value": params.comment}
-        )
+        data["action_parameters"].append({"name": "append_comment", "value": params.comment})
 
     response = client.make_rest_call(
         CROWDSTRIKE_UPDATE_ALERT_ENDPOINT,
@@ -158,14 +150,10 @@ def update_epp_alerts(
         method="patch",
     )
 
-    resources_affected = (
-        response.get("meta", {}).get("writes", {}).get("resources_affected", 0)
-    )
+    resources_affected = response.get("meta", {}).get("writes", {}).get("resources_affected", 0)
     if resources_affected != len(composite_ids):
         errors = [error.get("message") for error in response.get("errors", [])]
-        raise ValueError(
-            "Errors occurred while updating alerts: {}".format("\r\n".join(errors))
-        )
+        raise ValueError("Errors occurred while updating alerts: {}".format("\r\n".join(errors)))
 
     soar.set_summary(UpdateEppAlertsSummary(alerts_affected=resources_affected))
     soar.set_message(f"Alerts affected: {resources_affected}")

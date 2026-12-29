@@ -43,9 +43,7 @@ class GetRoleOutput(PermissiveActionOutput):
     read_only=True,
     render_as="table",
 )
-def get_role(
-    params: GetRoleParams, soar: SOARClient, asset: Asset
-) -> list[GetRoleOutput]:
+def get_role(params: GetRoleParams, soar: SOARClient, asset: Asset) -> list[GetRoleOutput]:
     client = get_client(asset)
 
     role_ids = [x.strip() for x in params.role_id.split(",") if x.strip()]

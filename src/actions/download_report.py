@@ -40,9 +40,7 @@ class DownloadReportParams(Params):
 
 
 class DownloadReportOutput(PermissiveActionOutput):
-    vault_id: str | None = OutputField(
-        cef_types=["sha1", "vault id"], column_name="Vault ID"
-    )
+    vault_id: str | None = OutputField(cef_types=["sha1", "vault id"], column_name="Vault ID")
     name: str | None = OutputField(column_name="Name")
     size: int | None = None
     container_id: int | None = None
@@ -65,12 +63,7 @@ def _artifact_extension(content_type: str, content_disposition: str) -> str:
 
 
 def _validate_filename_stem(filename: str) -> str:
-    if (
-        filename in {"", ".", ".."}
-        or "/" in filename
-        or "\\" in filename
-        or "\0" in filename
-    ):
+    if filename in {"", ".", ".."} or "/" in filename or "\\" in filename or "\0" in filename:
         raise ActionFailure("Filename must not contain path components")
     return filename
 

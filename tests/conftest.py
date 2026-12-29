@@ -36,9 +36,7 @@ def state_backend(monkeypatch):
         stored.update(copy.deepcopy(state))
 
     backend.save_state.side_effect = save
-    monkeypatch.setattr(
-        "soar_sdk.asset_state.is_onprem_broker_rpc_install", lambda: False
-    )
+    monkeypatch.setattr("soar_sdk.asset_state.is_onprem_broker_rpc_install", lambda: False)
 
     def encrypt(value, salt):
         assert isinstance(value, str)

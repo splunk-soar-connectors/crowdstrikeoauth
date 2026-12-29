@@ -84,9 +84,7 @@ class ListGroupsSummary(ActionOutput):
     render_as="table",
     summary_type=ListGroupsSummary,
 )
-def list_groups(
-    params: ListGroupsParams, soar: SOARClient, asset: Asset
-) -> list[ListGroupsOutput]:
+def list_groups(params: ListGroupsParams, soar: SOARClient, asset: Asset) -> list[ListGroupsOutput]:
     client = get_client(asset)
 
     limit = validate_integer(params.limit, "limit")

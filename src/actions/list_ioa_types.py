@@ -77,9 +77,7 @@ def list_ioa_types(
                 continue
             resources.append(resource)
 
-    output = ListIoaTypesOutput(
-        resources=[ListIoaTypesResource(**r) for r in resources]
-    )
+    output = ListIoaTypesOutput(resources=[ListIoaTypesResource(**r) for r in resources])
 
     soar.set_summary(ListIoaTypesSummary(result_count=len(resources)))
     soar.set_message(f"Result count: {len(resources)}")

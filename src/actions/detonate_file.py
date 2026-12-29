@@ -133,9 +133,7 @@ def detonate_file_view(outputs: list[SandboxReportOutput]) -> dict:
     return build_report_view(outputs, "detonate file", PARAM_KEYS)
 
 
-def _make_outputs(
-    reports: list, params: DetonateFileParams
-) -> list[SandboxReportOutput]:
+def _make_outputs(reports: list, params: DetonateFileParams) -> list[SandboxReportOutput]:
     return [
         SandboxReportOutput(
             **report,
@@ -174,9 +172,7 @@ def detonate_file(
 
     environment_id = validate_environment(params.environment)
 
-    filter_query = (
-        f"sandbox.sha256:'{file_hash}'+sandbox.environment_id:'{environment_id}'"
-    )
+    filter_query = f"sandbox.sha256:'{file_hash}'+sandbox.environment_id:'{environment_id}'"
 
     param_dict = build_param_dict(
         filter_query,
@@ -210,9 +206,7 @@ def detonate_file(
         )
 
         poll_interval = validate_integer(asset.detonate_timeout, "detonate_timeout")
-        _prev_resources, status = poll_for_detonation(
-            client, resource_id, poll_interval
-        )
+        _prev_resources, status = poll_for_detonation(client, resource_id, poll_interval)
 
         if status == "success":
             reports = fetch_reports(client, [resource_id], params.detail_report, None)

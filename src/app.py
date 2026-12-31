@@ -44,7 +44,6 @@ from .helper import (
     validate_integer,
 )
 
-
 logger = getLogger()
 
 
@@ -326,59 +325,61 @@ def _yield_results(results: list) -> Iterator[Container | Artifact]:
 # Register simple actions (plain @app.action() in their own modules).
 # Imports are placed at the bottom so the `app` instance exists first.
 # Custom-view actions are registered explicitly via app.register_action(...).
-from .actions import assign_hosts  # noqa: F401
-from .actions import check_detonate_status  # noqa: F401
-from .actions import create_ioa_rule  # noqa: F401
-from .actions import create_ioa_rule_group  # noqa: F401
-from .actions import create_session  # noqa: F401
-from .actions import delete_iocs  # noqa: F401
-from .actions import delete_ioa_rule  # noqa: F401
-from .actions import delete_ioa_rule_group  # noqa: F401
-from .actions import delete_session  # noqa: F401
-from .actions import detonate_file  # noqa: F401
-from .actions import detonate_url  # noqa: F401
-from .actions import download_report  # noqa: F401
-from .actions import file_reputation  # noqa: F401
-from .actions import get_command_details  # noqa: F401
-from .actions import get_device_detail  # noqa: F401
-from .actions import get_device_scroll  # noqa: F401
-from .actions import get_epp_alerts_details  # noqa: F401
-from .actions import get_indicator  # noqa: F401
-from .actions import get_process_detail  # noqa: F401
-from .actions import get_role  # noqa: F401
-from .actions import get_session_file  # noqa: F401
-from .actions import get_user_roles  # noqa: F401
-from .actions import get_zta_data  # noqa: F401
-from .actions import hunt_domain  # noqa: F401
-from .actions import hunt_file  # noqa: F401
-from .actions import hunt_ip  # noqa: F401
-from .actions import list_alerts  # noqa: F401
-from .actions import list_custom_indicators  # noqa: F401
-from .actions import list_epp_alerts  # noqa: F401
-from .actions import list_groups  # noqa: F401
-from .actions import list_ioa_platforms  # noqa: F401
-from .actions import list_ioa_rule_groups  # noqa: F401
-from .actions import list_ioa_severities  # noqa: F401
-from .actions import list_ioa_types  # noqa: F401
-from .actions import list_processes  # noqa: F401
-from .actions import list_put_files  # noqa: F401
-from .actions import list_roles  # noqa: F401
-from .actions import list_session_files  # noqa: F401
-from .actions import list_sessions  # noqa: F401
-from .actions import make_request  # noqa: F401
-from .actions import list_users  # noqa: F401
-from .actions import query_device  # noqa: F401
-from .actions import quarantine_device  # noqa: F401
-from .actions import remove_hosts  # noqa: F401
-from .actions import resolve_epp_alerts  # noqa: F401
-from .actions import run_admin_command  # noqa: F401
-from .actions import run_command  # noqa: F401
-from .actions import run_query  # noqa: F401
-from .actions import unquarantine_device  # noqa: F401
-from .actions import url_reputation  # noqa: F401
-from .actions import update_epp_alerts  # noqa: F401
-from .actions import update_iocs  # noqa: F401
-from .actions import update_ioa_rule  # noqa: F401
-from .actions import update_ioa_rule_group  # noqa: F401
-from .actions import upload_iocs  # noqa: F401
-from .actions import upload_put_file  # noqa: F401
+from .actions import (
+    assign_hosts,  # noqa: F401
+    check_detonate_status,  # noqa: F401
+    create_ioa_rule,  # noqa: F401
+    create_ioa_rule_group,  # noqa: F401
+    create_session,  # noqa: F401
+    delete_ioa_rule,  # noqa: F401
+    delete_ioa_rule_group,  # noqa: F401
+    delete_iocs,  # noqa: F401
+    delete_session,  # noqa: F401
+    detonate_file,  # noqa: F401
+    detonate_url,  # noqa: F401
+    download_report,  # noqa: F401
+    file_reputation,  # noqa: F401
+    get_command_details,  # noqa: F401
+    get_device_detail,  # noqa: F401
+    get_device_scroll,  # noqa: F401
+    get_epp_alerts_details,  # noqa: F401
+    get_indicator,  # noqa: F401
+    get_process_detail,  # noqa: F401
+    get_role,  # noqa: F401
+    get_session_file,  # noqa: F401
+    get_user_roles,  # noqa: F401
+    get_zta_data,  # noqa: F401
+    hunt_domain,  # noqa: F401
+    hunt_file,  # noqa: F401
+    hunt_ip,  # noqa: F401
+    list_alerts,  # noqa: F401
+    list_custom_indicators,  # noqa: F401
+    list_epp_alerts,  # noqa: F401
+    list_groups,  # noqa: F401
+    list_ioa_platforms,  # noqa: F401
+    list_ioa_rule_groups,  # noqa: F401
+    list_ioa_severities,  # noqa: F401
+    list_ioa_types,  # noqa: F401
+    list_processes,  # noqa: F401
+    list_put_files,  # noqa: F401
+    list_roles,  # noqa: F401
+    list_session_files,  # noqa: F401
+    list_sessions,  # noqa: F401
+    list_users,  # noqa: F401
+    make_request,  # noqa: F401
+    quarantine_device,  # noqa: F401
+    query_device,  # noqa: F401
+    remove_hosts,  # noqa: F401
+    resolve_epp_alerts,  # noqa: F401
+    run_admin_command,  # noqa: F401
+    run_command,  # noqa: F401
+    run_query,  # noqa: F401
+    unquarantine_device,  # noqa: F401
+    update_epp_alerts,  # noqa: F401
+    update_ioa_rule,  # noqa: F401
+    update_ioa_rule_group,  # noqa: F401
+    update_iocs,  # noqa: F401
+    upload_iocs,  # noqa: F401
+    upload_put_file,  # noqa: F401
+    url_reputation,  # noqa: F401
+)
